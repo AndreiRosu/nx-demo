@@ -1,13 +1,17 @@
 import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { NxWelcome } from './nx-welcome';
+// importing the component from the library
+import { Hero } from '@acme/ui';
 
 @Component({
-  imports: [NxWelcome, RouterModule],
   selector: 'app-root',
-  templateUrl: './app.html',
-  styleUrl: './app.scss',
+  standalone: true,
+  imports: [Hero],
+  template: `
+    <lib-hero
+      title="Welcome demo"
+      subtitle="Build something amazing today"
+      cta="Get Started"
+    ></lib-hero>
+  `,
 })
-export class App {
-  protected title = 'nx-demo';
-}
+export class App {}
